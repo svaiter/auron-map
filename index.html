@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Auron • Interactive ski map</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main id="map" aria-label="Interactive Auron ski map">
+      <canvas id="terrain"></canvas><canvas id="overlay"></canvas>
+    </main>
+    <div id="loading">Building the mountain…</div>
+    <aside>
+      <header>
+        <div class="logo">
+          <svg width="35" height="28" viewBox="0 0 35 28" fill="none">
+            <path
+              fill="white"
+              d="M0 24 13 3l4 6-9 15zm11 0L23 4l12 20H19l4-7 2 3h3l-5-8-7 12z"
+            />
+          </svg>
+        </div>
+        <div class="brand">Auron<small>FRENCH ALPS</small></div>
+        <button id="mobileSearch" aria-label="Search">
+          <i data-lucide="search"></i>
+        </button>
+        <button id="mobileRoute" aria-label="Plan route">
+          <i data-lucide="route"></i>
+        </button>
+        <button id="collapse" aria-label="Toggle panel">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </header>
+      <section id="panel"></section>
+    </aside>
+    <nav>
+      <button id="mode3" class="active"><i data-lucide="box"></i>3D</button
+      ><button id="mode2"><i data-lucide="map"></i>2D</button>
+    </nav>
+    <section id="controls">
+      <button id="north" title="Orient north" aria-label="Orient north">
+        <span>N</span
+        ><svg width="22" height="24" viewBox="0 0 22 24">
+          <path d="M11 1 4 22l7-5 7 5z" fill="#ef4648" />
+          <path d="M11 1v16l7 5z" fill="#b51d37" />
+        </svg>
+      </button>
+      <div>
+        <button id="plus" aria-label="Zoom in">
+          <i data-lucide="plus"></i></button
+        ><button id="minus" aria-label="Zoom out">
+          <i data-lucide="minus"></i>
+        </button>
+      </div>
+      <button id="reset" title="Reset view" aria-label="Reset view">
+        <i data-lucide="scan"></i>
+      </button>
+      <button id="info" title="Map guide" aria-label="Map guide">
+        <i data-lucide="info"></i>
+      </button>
+    </section>
+    <div id="scale"></div>
+    <footer>
+      © IGN · ©
+      <a href="https://www.openstreetmap.org/copyright" target="_blank"
+        >OpenStreetMap contributors</a
+      >
+    </footer>
+    <div id="toast" role="status"></div>
+    <dialog>
+      <button id="close" aria-label="Close guide">
+        <i data-lucide="x"></i>
+      </button>
+      <h2>Explore Auron</h2>
+      <p>
+        Drag to pan. Scroll or pinch to zoom. In 3D, right-drag or use two
+        fingers to turn and tilt. Tap the compass for north or the frame to
+        reset.
+      </p>
+      <p>
+        Select a piste, lift or facility for details. In the planner, tap two
+        points on pistes or lift stations. Search for named runs and lift
+        endpoints. Lift travel is uphill only.
+      </p>
+      <p>
+        <b>Planning only.</b> Dashed transfers estimate short connections. Check
+        local signs, openings and conditions before skiing. Hidden layers still
+        count in routes. Use the difficulty limit to exclude harder runs.
+      </p>
+      <a
+        href="https://hiver.auron.com/wp-content/uploads/2026/11/auron-plan-pistes-2026-2027-v10.png"
+        target="_blank"
+        >Official 2026–27 piste map ↗</a
+      >
+      <p>
+        Terrain and winter styling derived from © IGN RGE ALTI and BD ORTHO,
+        France, December 2026. Height grid sampled at 12.5 m. Relief exaggerated
+        in 3D. Ski network and places from
+        <a href="/map.json" download>adapted OSM data</a> via Geofabrik,
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>.
+        Coverage may differ from the resort plan.
+      </p>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
