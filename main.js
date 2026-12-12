@@ -59,12 +59,23 @@ const icons = () =>
   });
 const icon = (n) => '<i data-lucide="' + n + '"></i>';
 icons();
+// Resolve data against Vite's base so the build also works from a subfolder.
+const asset = (name) => import.meta.env.BASE_URL + name;
+const load = (name) =>
+  fetch(asset(name)).then((r) => {
+    if (!r.ok) throw new Error(name + " returned HTTP " + r.status);
+    return r;
+  });
 const [[features, transfers], heights, texture] = await Promise.all([
-  fetch("/map.json").then((r) => r.json()),
-  fetch("/heights.bin")
+  load("map.json").then((r) => r.json()),
+  load("heights.bin")
     .then((r) => r.arrayBuffer())
-    .then((b) => new Uint16Array(b)),
-  new T.TextureLoader().loadAsync("/alps.webp"),
+    .then((b) => {
+      if (b.byteLength !== 1601 * 1601 * 2)
+        throw new Error("heights.bin has an unexpected size");
+      return new Uint16Array(b);
+    }),
+  new T.TextureLoader().loadAsync(asset("alps.webp")),
 ]).catch((error) => {
   $("#loading").textContent = "Map data could not load. Reload to try again.";
   throw error;
@@ -96,7 +107,8 @@ const flat = renderer ? null : terrain.getContext("2d");
 const scene = new T.Scene(),
   camera = new T.OrthographicCamera(-1, 1, 1, -1, 1, 60000);
 texture.colorSpace = T.SRGBColorSpace;
-texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy);
+if (renderer)
+  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 const mat = new T.MeshBasicMaterial({ map: texture });
 // Dense mesh across the piste network, coarser tiles in the surrounding valleys.
 for (let i = 0; i < 4; i++)

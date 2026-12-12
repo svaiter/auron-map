@@ -42,3 +42,20 @@ await p.screenshot({ path: "/tmp/mobile.jpg", quality: 90 });
 await p.click("#mobileRoute");
 await testPlan("plan2");
 await b.close();
+
+// Devices without WebGL must fall back to the 2D canvas map.
+const nb = await chromium.launch({ args: ["--disable-webgl", "--disable-3d-apis"] });
+const np = await nb.newPage({ viewport: { width: 1280, height: 800 } });
+np.on("pageerror", (e) => {
+  throw e;
+});
+np.setDefaultTimeout(5000);
+await np.goto("http://localhost:5173/");
+await np.waitForSelector("#plan");
+await np.locator("#loading").waitFor({ state: "detached" });
+assert.equal(await np.locator("#mode3").isDisabled(), true);
+assert.equal(await np.locator("#mode2").getAttribute("class"), "active");
+assert.match(await np.locator("#toast").textContent(), /WebGL unavailable/);
+await np.waitForTimeout(600);
+await np.screenshot({ path: "/tmp/nowebgl.jpg", quality: 90 });
+await nb.close();

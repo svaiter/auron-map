@@ -7,7 +7,7 @@ This repository is a static Vite application. The browser loads terrain and ski 
 - Install dependencies with `npm ci`. Start the site with `npm run dev`.
 - Run `npm test` for routing checks and `npm run build` for the production bundle after application or data changes. Keep build output in `dist/` out of commits.
 - For visual or interaction changes, run `npm run check` with Vite serving `http://localhost:5173/`. Install the browser with `npx playwright install chromium` if needed. The check uses a fixed port, so confirm Vite did not select another one.
-- Inspect the screenshots in `/tmp/` after the browser check. Review `desktop.jpg`, `flat.jpg`, `mobile.jpg`, `plan.jpg` and `plan2.jpg` for missing terrain, overlapping labels and controls obscuring route endpoints. The automated assertions do not catch these visual issues.
+- Inspect the screenshots in `/tmp/` after the browser check. Review `desktop.jpg`, `flat.jpg`, `mobile.jpg`, `plan.jpg`, `plan2.jpg` and `nowebgl.jpg` for missing terrain, overlapping labels and controls obscuring route endpoints. The automated assertions do not catch these visual issues.
 
 ## Map and routing
 

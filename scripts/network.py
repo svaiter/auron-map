@@ -91,6 +91,19 @@ for i, l in lines.items():
                     ):
                         transfers.append([a, b])
 
+# Joins shown on the official plan that are farther apart than the transfer
+# distances above: the lower end of the first piste meets the second piste.
+joins = {148762522: 30321545}  # Stade 2B -> Colombier
+index = {f.get("id"): i for i, f in enumerate(features)}
+for a, b in joins.items():
+    i, j = index[a], index[b]
+    pt = Point(lines[i].coords[-1])
+    s = lines[j].project(pt)
+    q = lines[j].interpolate(s)
+    assert pt.distance(q) < 80, (a, b, pt.distance(q))
+    cuts[j].add(s)
+    transfers.append([pt, q])
+
 
 def pos(q):
     return [round(q.x), round(q.y)]
